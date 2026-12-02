@@ -343,6 +343,12 @@
   text-align: center;
 }
 
+.edition .figure-source {
+  padding: 6px 10px;
+  border-left: 2px solid var(--line);
+  background: var(--tint);
+}
+
 @media (max-width: 690px) {
   .site-wrap {
     width: calc(100% - 32px);
