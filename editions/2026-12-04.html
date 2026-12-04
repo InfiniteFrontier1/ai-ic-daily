@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AI 与 IC 日报｜2026-12-04</title>
+  <style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: #202a33; background: #f3f5f6;
+    font: 16px/1.8 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    overflow-wrap: anywhere;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 20px 44px; }
+  .contents {
+    position: sticky; top: 0; z-index: 1;
+    display: flex; justify-content: center; gap: 3px 17px; flex-wrap: wrap;
+    padding: 10px 12px; background: #f3f5f6; border-bottom: 1px solid #d5dce2;
+  }
+  .contents a { font-size: .9rem; font-weight: 700; padding: 3px 2px; }
+  .contents .ai { color: #1d4a6b; }
+  .contents .ic { color: #78482d; }
+  .edition {
+    --ink: #173c5c; --accent: #2a597d; --tint: #eaf1f7; --line: #d2e0ea;
+    margin: 0 0 28px; padding: clamp(21px, 4.6vw, 55px);
+    border: 1px solid #dce3e8; border-radius: 16px; background: white;
+  }
+  .edition.ic {
+    --ink: #603a27; --accent: #854e30; --tint: #f3eae0; --line: #e3d3c4;
+  }
+  h1, h2, h3, h4 { line-height: 1.42; }
+  h1 {
+    margin: 0 0 18px; padding: 0 0 13px; border-bottom: 3px solid var(--accent);
+    color: var(--ink); font-size: clamp(1.78rem, 4.4vw, 2.6rem); font-weight: 800;
+  }
+  h2 { margin: 43px 0 15px; font-size: 1.68rem; color: #202a33; }
+  h3 { margin: 31px 0 20px; color: var(--ink); font-size: 1.23rem; font-weight: 800; }
+  h4 {
+    margin: 27px 0 12px; padding: 12px 16px;
+    border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 9px;
+    background: var(--tint); color: var(--ink);
+    font-size: clamp(1.26rem, 2.65vw, 1.59rem); font-weight: 800;
+  }
+  h2[id], h3[id], h4[id], img[id] { scroll-margin-top: 90px; }
+  p { margin: 9px 0 13px; }
+  .highlights {
+    margin: 0 0 28px; padding: clamp(17px, 3.8vw, 39px);
+    border: 1px solid #dce3e8; border-radius: 16px; background: white;
+  }
+  .highlights h2 { margin: 0 0 19px; color: #253c50; text-align: center; }
+  .highlights h2::after {
+    display: block; width: 36px; height: 3px; margin: 9px auto 0;
+    border-radius: 3px; background: #50728e; content: "";
+  }
+  .highlights p {
+    margin: 0; padding: clamp(16px, 3.3vw, 30px);
+    border: 1px solid #d0dce6; border-radius: 12px; background: #edf2f6;
+    font-size: clamp(1rem, 1.65vw, 1.13rem); line-height: 1.95;
+  }
+  .highlights strong { color: #234d70; }
+  .highlights a { color: inherit; text-decoration-color: #83a0b6; text-decoration-thickness: 1px; }
+  .highlights a:hover { text-decoration-color: currentColor; }
+  blockquote {
+    margin: 0 0 14px; padding: 9px 15px;
+    border-left: 4px solid var(--accent); background: var(--tint); border-radius: 0 7px 7px 0;
+  }
+  blockquote p { margin: 0; }
+  .source-line {
+    margin: 9px 0 21px; padding-top: 7px; border-top: 1px solid var(--line);
+    color: #45535f; font-size: .88rem;
+  }
+  .figure-credit { margin: 3px 0 9px; color: #45535f; font-size: .86rem; }
+  a { color: #1e5a86; text-underline-offset: .18em; }
+  a:focus-visible { outline: 2px solid var(--accent, #1e5a86); outline-offset: 3px; }
+  .briefs { list-style: none; margin: 0 0 31px; padding: 0; }
+  .briefs li { padding: 11px 6px; border-bottom: 1px solid var(--line); }
+  .briefs li strong { color: var(--ink); font-size: 1.12rem; font-weight: 800; }
+  .briefs li a { font-size: .89rem; }
+  img { display: block; width: 100%; height: auto; }
+  .figure-button {
+    display: block; width: 100%; margin: 14px 0 10px;
+    padding: 0; border: 0; border-radius: 9px; background: transparent; cursor: zoom-in;
+  }
+  .figure-button img { border-radius: inherit; max-height: 500px; object-fit: contain; }
+  .figure-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .figure-preview {
+    width: min(100vw - 20px, 1240px); max-height: calc(100dvh - 24px);
+    padding: 0; border: 1px solid #d5dce2; border-radius: 11px; background: white;
+  }
+  .figure-preview::backdrop { background: rgb(16 24 32 / 70%); }
+  .figure-preview form { margin: 0; padding: 6px 12px; text-align: right; }
+  .figure-preview form button { padding: 5px 12px; font: inherit; cursor: pointer; }
+  .figure-preview-content { max-height: calc(100dvh - 85px); overflow: auto; }
+  .figure-preview-content img { min-width: 850px; }
+  @media (max-width: 540px) {
+    main { padding-inline: 9px; }
+    .edition { padding: 23px 15px 30px; }
+    .contents {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 100px));
+      column-gap: 10px; row-gap: 1px; text-align: center;
+    }
+    h4 { padding: 10px 11px; }
+  }
+  @media print {
+    .contents { display: none; }
+    body, main { background: white; padding: 0; }
+    .highlights { break-inside: avoid; }
+    .edition { border: 0; padding: 0; }
+    .edition + .edition { break-before: page; }
+    h2, h3, h4 { break-after: avoid; }
+    img { break-inside: avoid; }
+  }
+  </style>
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-wrap site-header-inner">
+    <a class="site-brand" href="../index.html"><span class="site-mark" aria-hidden="true"></span>AI 与 IC 日报</a>
+    <nav class="site-nav" aria-label="网站导航">
+      <a href="../index.html#latest">最新一期</a>
+      <a href="../archive.html">往期归档</a>
+    </nav>
+  </div>
+</header>
+  <nav class="contents" aria-label="日报目录">
+    <a class="ai" href="#ai-overseas">AI 海外</a>
+    <a class="ai" href="#ai-domestic">AI 国内</a>
+    <a class="ai" href="#ai-research">AI 科研</a>
+    <a class="ic" href="#ic-overseas">IC 海外</a>
+    <a class="ic" href="#ic-domestic">IC 国内</a>
+    <a class="ic" href="#ic-research">IC 科研</a>
+  </nav>
+  <main>
+<section class="highlights" aria-labelledby="today-highlights">
+<h2 id="today-highlights">今日看点</h2>
+<p><a href="#minimax-m4-%E4%B8%8A%E7%BA%BF-api-%E5%92%8C-minimax-code%E6%94%AF%E6%8C%81%E7%99%BE%E4%B8%87-token-%E4%B8%8A%E4%B8%8B%E6%96%87"><strong>MiniMax 将旗舰模型 M4 接入 API 和 MiniMax Code</strong></a>，它一次能处理约 100 万 token 的上下文，主要面向长程编程等任务。芯片方面，<a href="#%E9%95%BF%E7%94%B5%E7%A7%91%E6%8A%80%E5%90%91%E4%B8%89%E5%AE%B6%E5%AE%A2%E6%88%B7%E4%BA%A4%E4%BB%98-32t-%E5%85%89%E5%BC%95%E6%93%8E%E9%83%A8%E5%88%86%E5%A4%A7%E5%B0%BA%E5%AF%B8%E5%B0%81%E8%A3%85%E8%BF%9B%E5%85%A5%E5%B0%8F%E6%89%B9%E9%87%8F"><strong>长电科技已向三家客户交付 3.2T 光引擎</strong></a>，用于在系统内部以光信号高速传输数据。两项研究也有值得关注的结果。一项预印本让世界模型沿路线行进再返回，发现<a href="#wbench-long-%E6%8A%8A%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E6%B5%8B%E8%AF%95%E6%8B%89%E5%88%B0%E4%B8%80%E5%B0%8F%E6%97%B6%E9%87%8D%E8%AE%BF%E6%88%90%E5%8A%9F%E7%8E%87%E9%9A%8F%E9%97%B4%E9%9A%94%E6%98%8E%E6%98%BE%E4%B8%8B%E6%BB%91"><strong>表现最好的模型在间隔超过十分钟后，重现原场景的成功率降到约 19%</strong></a>。在微显示研究中，团队把氮化铟镓红光微 LED 缩到 2.5 微米后，<a href="#4-%E8%8B%B1%E5%AF%B8%E6%99%B6%E5%9C%86%E4%B8%8A%E7%9A%84%E6%B0%AE%E5%8C%96%E9%93%9F%E9%95%93%E7%BA%A2%E5%85%89%E5%BE%AE-led25-%E5%BE%AE%E7%B1%B3%E5%99%A8%E4%BB%B6%E6%95%88%E7%8E%87%E8%BE%BE-215"><strong>峰值外量子效率由 13.2% 升至 21.5%</strong></a>，并用这类器件做出了小型显示屏。</p>
+</section>
+<article class="edition ai">
+<h1>AI 日报｜2026-12-04</h1>
+<h2 id="ai-industry">产业</h2>
+<h3 id="ai-overseas">海外重点</h3>
+<h4 id="black-forest-labs-发布-flux-31-image1-兆像素图最快约-3-秒">Black Forest Labs 发布 FLUX 3.1 Image，1 兆像素图最快约 3 秒</h4>
+<p>12 月 3 日，Black Forest Labs 发布可生成和编辑图像的 FLUX 3.1 Image。发布方测试中，1 兆像素图像约需 3 秒，16 兆像素图像在 15 秒内完成。它支持多张参考图和蒙版局部编辑，API 提供快档和质量档，1 兆像素图像分别为 0.015 和 0.030 美元。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，FLUX 3.1 Image 的多风格生成与编辑样例"><img src="media/2026-12-04/flux-856fa43502e5.jpg" alt="FLUX 3.1 Image 的多风格生成与编辑样例" id="flux" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> Black Forest Labs 公布的 FLUX 3.1 Image 示例。 <a href="https://bfl.ai/blog/flux-3-1">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://bfl.ai/blog/flux-3-1">Black Forest Labs 发布公告</a> · <a href="https://docs.bfl.ai/flux_3_1/flux31_image_overview">API 文档</a></p>
+<h4 id="meta-把个人智能体做进随身设备muse-charm-售价-299-美元">Meta 把个人智能体做进随身设备，Muse Charm 售价 299 美元</h4>
+<p>12 月 3 日，Meta 宣布 Muse Charm 开始在 Meta Lab 门店限量销售。用户按下带指纹识别的按钮，就能用语音或设备摄像头向 Muse 交代任务，例如预约或跟进机票价格。设备面向美国成年用户，价格包含首年蜂窝连接服务。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，系在蓝色衣物外侧的 Meta Muse Charm"><img src="media/2026-12-04/muse-b9deba906350.jpg" alt="系在蓝色衣物外侧的 Meta Muse Charm" id="muse" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> MacRumors 报道刊载的 Muse Charm 产品图。 <a href="https://www.macrumors.com/2026/12/01/meta-launches-muse-charm/">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/">Meta 设备公告</a></p>
+<h4 id="微软预览-mai-transcribe-25语音转写覆盖-65-种语言">微软预览 MAI-Transcribe-2.5，语音转写覆盖 65 种语言</h4>
+<p>12 月 3 日，微软在 Foundry 的 Azure Speech 开放 MAI-Transcribe-2.5 预览。模型支持混合语言、说话人区分和术语偏好设置，适用于会议或客服录音。微软模型卡报告，FLEURS 的 64 种语言测试中平均词错误率为 4.5%。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，微软发布页比较不同转写模型的词错误率"><img src="media/2026-12-04/ms-4488528f377c.jpg" alt="微软发布页比较不同转写模型的词错误率" id="ms" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 微软 Foundry 公布的转写准确率对比。 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746">微软 Foundry 公告</a> · <a href="https://microsoft.ai/pdf/MAI-Transcribe-2.5-Model-Card-Memo.pdf">模型卡</a></p>
+<h4 id="devin-开发商-cognition-融资逾-30-亿美元估值-780-亿美元">Devin 开发商 Cognition 融资逾 30 亿美元，估值 780 亿美元</h4>
+<p>12 月 3 日，Cognition 公布这轮融资，并称自 9 月上次融资以来，公司按当前收入速度折算的年化收入从约 9 亿美元增至逾 14 亿美元。公司将用新资金扩展 Devin 的团队部署，在代码维护、发布等环节继续投入。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，Cognition 轮次融资公告配图"><img src="media/2026-12-04/cognition-ccd67357af71.jpg" alt="Cognition 轮次融资公告配图" id="cognition" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> Cognition 融资公告配图。 <a href="https://cognition.com/blog/cognition-at-78b">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://cognition.com/blog/cognition-at-78b">Cognition 融资公告</a></p>
+<h4 id="mistral-推出-crashtral-早期预览数秒预测车辆正面碰撞变形">Mistral 推出 Crashtral 早期预览，数秒预测车辆正面碰撞变形</h4>
+<p>Mistral 公布了针对工程仿真的 Crashtral，用于在设计阶段快速比较车辆结构的抗撞表现。团队称模型能在数秒内预测正面碰撞后的主要形变，并在不同车型上进行了测试。公司开放早期预览，权重计划于 2027 年 1 月公布。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，Crashtral 在不同设置下预测车身碰撞形变的实验对照"><img src="media/2026-12-04/mistral-35052023175a.jpg" alt="Crashtral 在不同设置下预测车身碰撞形变的实验对照" id="mistral" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> Mistral 公布的形变预测实验图。 <a href="https://mistral.ai/news/mistral-crash-dynamics/">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://mistral.ai/news/mistral-crash-dynamics/">Mistral 发布与实验说明</a> · <a href="https://arxiv.org/abs/2612.04257">论文</a></p>
+<h3 id="ai-overseas-briefs">海外速览</h3>
+<ul class="briefs">
+<li><strong>12 月 3 日｜模型推理服务商 Baseten 宣布完成 30 亿美元 G 轮融资，估值达 300 亿美元。</strong> <a href="https://baseten.co/blog/announcing-our-series-g">融资公告</a></li>
+<li><strong>12 月 3 日｜Google 在 Gemini API 预览对话中途更新系统指令的功能，让开发者保留会话历史并调整模型接下来的任务要求。</strong> <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Google 开发者公告</a></li>
+<li><strong>12 月 3 日｜Figma 扩展 ChatGPT 内的应用，用户可在对话中生成或打开 Figma Design 内容，再进入编辑器继续调整。</strong> <a href="https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT">Figma 功能说明</a> · <a href="https://x.com/figma/status/2128584174324031709">Figma 发布消息</a></li>
+<li><strong>12 月 3 日｜Anthropic 将个人财务功能测试版扩大至美国的 Pro、Max 和 Ultra 用户，可在用户授权后读取账户数据并生成收支视图。</strong> <a href="https://x.com/claudeai/status/2128554320027066723">Claude 官方公告</a> · <a href="https://claude.com/resources/articles/introducing-personal-finance-in-claude">功能说明</a></li>
+<li><strong>12 月 3 日｜Google Labs 推出 Pillowfort 实验工具，用户可用自然语言生成和修改可玩的 2D 或 3D 游戏。</strong> <a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/">Google Labs 公告</a></li>
+</ul>
+<h3 id="ai-domestic">国内重点</h3>
+<h4 id="minimax-m4-上线-api-和-minimax-code支持百万-token-上下文">MiniMax M4 上线 API 和 MiniMax Code，支持百万 token 上下文</h4>
+<p>MiniMax 发布原生多模态旗舰模型 M4，总参数 2.74 万亿，每个 token 激活约 660 亿参数。团队重点改进长程编程与工具调用，训练和推理覆盖多种加速器。API、M Plan 和 MiniMax Code 已接入，发布方计划随后开放权重。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，MiniMax M4 公布的代码、智能体等基准成绩"><img src="media/2026-12-04/m4-079d23f9e7b8.jpg" alt="MiniMax M4 公布的代码、智能体等基准成绩" id="m4" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> MiniMax 发布公告中的模型评测对比，成绩由发布方汇总。 <a href="https://www.minimax.io/blog/m4">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://www.minimax.io/blog/m4">MiniMax 发布公告</a> · <a href="https://github.com/MiniMax-AI/MiniMax-M4">官方技术报告</a> · <a href="https://vercel.com/changelog/minimax-m4-now-available-on-ai-gateway">Vercel 12 月 3 日上线公告</a></p>
+<h4 id="面壁智能开放-minicpm5150-亿参数模型每步激活-25-亿">面壁智能开放 MiniCPM5，150 亿参数模型每步激活 25 亿</h4>
+<p>12 月 4 日，OpenBMB 更新日志公布端侧模型 MiniCPM5-15B-A2.5B，已提供模型权重和低比特量化版。每次生成只调用部分专家，用较低的显存或内存占用运行。发布方给出了工具调用、数学和代码基准成绩。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，MiniCPM5-15B-A2.5B 在不同训练阶段的智能体测评成绩"><img src="media/2026-12-04/cpm-7aef68222202.jpg" alt="MiniCPM5-15B-A2.5B 在不同训练阶段的智能体测评成绩" id="cpm" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> OpenBMB 模型卡对比强化学习和蒸馏训练前后的智能体得分。 <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">官方模型卡</a> · <a href="https://openbmb.cn/docs/changelog">OpenBMB 发布日志</a></p>
+<h4 id="即梦上线-pc-创作工作台画布直接接入本地视频素材">即梦上线 PC 创作工作台，画布直接接入本地视频素材</h4>
+<p>12 月 3 日，即梦推出 PC 客户端，可把整组本地图片、音频和视频拖到画布编辑，并把生成结果按项目存到本地。创作者可通过内置智能体搜索参考、处理本地素材，并与飞书、ComfyUI 或 Blender 等工具联动。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，即梦 PC 客户端的发布画面"><img src="media/2026-12-04/jimeng-f50cd4989075.jpg" alt="即梦 PC 客户端的发布画面" id="jimeng" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 即梦 PC 客户端报道刊载的发布图。 <a href="https://paooo.com/ai-tool/44540/">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://paooo.com/ai-tool/44540/">客户端功能报道</a> · <a href="https://jimeng.jianying.com/">即梦入口</a></p>
+<h4 id="豆包工作向企业开放-ai-同事可用独立身份加入飞书团队">豆包工作向企业开放 AI 同事，可用独立身份加入飞书团队</h4>
+<p>12 月 3 日，豆包工作将原工作伙伴升级为 AI 同事，向企业客户开放。经审批创建后，智能体可以在飞书群聊跟进协作，在授权范围内读写文档和业务数据。飞书用量说明列出了企业试用与计费安排。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，豆包工作 AI 同事在飞书群里参与任务的实际界面"><img src="media/2026-12-04/doubao-9c8adb4000ad.jpg" alt="豆包工作 AI 同事在飞书群里参与任务的实际界面" id="doubao" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 硅星人 Pro 实测报道中的飞书对话截图。 <a href="https://www.tokendh.com/news/f4476fafad">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://www.uied.cn/posts/922363">上线报道</a> · <a href="https://www.feishu.cn/hc/zh-CN/articles/102579641613-ai-%E5%90%8C%E4%BA%8B%E7%94%A8%E9%87%8F%E4%B8%8E%E9%A2%9D%E5%BA%A6%E8%AF%B4%E6%98%8E">飞书用量说明</a></p>
+<h4 id="oppo-与阿里扩大终端-ai-合作小布可调用约-200-项支付宝服务">OPPO 与阿里扩大终端 AI 合作，小布可调用约 200 项支付宝服务</h4>
+<p>回看·12 月 3 日上午。OPPO 与阿里宣布深化合作，计划让手机等终端上的助手连接更多阿里内容和生活服务。双方披露，小布助手已可调用约 200 项支付宝服务，后续还会探索不同设备间的任务衔接。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，OPPO 与阿里深化战略合作签约仪式"><img src="media/2026-12-04/oppo-168431284f33.jpg" alt="OPPO 与阿里深化战略合作签约仪式" id="oppo" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> IT 之家刊载的合作签约现场图。 <a href="https://m.ithome.com/html/1036223.htm">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://m.ithome.com/html/1036223.htm">签约与功能报道</a></p>
+<h3 id="ai-domestic-briefs">国内速览</h3>
+<ul class="briefs">
+<li><strong>12 月 3 日｜哩布哩布 AI 上线 LibTV 桌面端，支持从本地磁盘或团队存储接入素材，发布方称单项目画布可容纳 5,000 个节点。</strong> <a href="https://paooo.com/ai-tool/44532/">桌面端报道</a> · <a href="https://www.liblib.tv/desktop">产品页</a></li>
+<li><strong>抖音开放平台公开实验性命令行接口，获授权的应用可调用部分创作、内容管理和账号能力。</strong> <a href="https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/microapp/86028a46-aa98-44d8-96eb-7b6add11cbe9.html">抖音开放平台功能说明</a></li>
+<li><strong>12 月 3 日｜国务院国资委宣布启动新一轮央企创新联合体升级行动，新组织将围绕机器人等领域开展联合攻关。</strong> <a href="https://wap.sasac.gov.cn/n2588025/n2643314/c36291776/content.html">国资委公告</a></li>
+<li><strong>回看·12 月 3 日中午｜TRAE 中国版上线匿名编程模型 Kuka-T，个人用户可在 12 月 17 日中午前限时免费试用。</strong> <a href="https://forum.trae.cn/t/topic/608213">TRAE 官方社区公告</a></li>
+<li><strong>回看·12 月 2 日｜住建部等九部门发布人工智能与城市治理行动意见，提出建设房屋和市政设施数据集，并推进城市治理智能体的应用。</strong> <a href="https://www.nda.gov.cn/sjj/zwgk/zcfb/1202/20261202193631146753972_mobile.html">国家数据局转载的意见原文</a></li>
+</ul>
+<h2 id="ai-research">科研</h2>
+<h3 id="ai-research-lead">科研重点</h3>
+<h4 id="wbench-long-把世界模型测试拉到一小时重访成功率随间隔明显下滑">WBench-Long 把世界模型测试拉到一小时，重访成功率随间隔明显下滑</h4>
+<p>12 月 3 日预印本。研究团队用 120 个环境中的 840 次第一视角导航，测试模型能否持续听从移动指令并认出走过的地方。17 个开放权重模型中，即便表现最好的模型，在两分钟内重访场景的成功率为 82.52%，间隔超过十分钟后降至 19.39%。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，WBench-Long 的样本场景、测试时长和环境分布"><img src="media/2026-12-04/wbench-cdc25632c142.jpg" alt="WBench-Long 的样本场景、测试时长和环境分布" id="wbench" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 论文图 2 展示导航场景和从一分钟到一小时的测试安排。 <a href="https://arxiv.org/html/2612.05396v1#S3.F2">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://arxiv.org/abs/2612.05396">arXiv 论文</a></p>
+<h4 id="ai2-发布-molmo-3开放模型可定位三维空间中的物体">Ai2 发布 Molmo 3，开放模型可定位三维空间中的物体</h4>
+<p>12 月 3 日，Ai2 公布 Molmo 3 的模型、数据与评测。模型可根据单张或多张图片估计深度、物体间距离，并在不同图像中定位同一物体。团队同时开放训练所用的空间标注与深度、表面方向等评测。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，Molmo 3 在照片中定位对象和理解空间的示例"><img src="media/2026-12-04/molmo-d387a8dc7588.jpg" alt="Molmo 3 在照片中定位对象和理解空间的示例" id="molmo" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> Ai2 研究公告展示的空间理解示例与对比。 <a href="https://huggingface.co/blog/allenai/molmo3">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://huggingface.co/blog/allenai/molmo3">Ai2 研究与开放资源</a></p>
+<h4 id="spancast-一次起草多段候选代码降低逐词生成的等待">Spancast 一次起草多段候选代码，降低逐词生成的等待</h4>
+<p>12 月 3 日预印本。研究将代码的重复片段和分支结构用于推测解码，让小模型并行写出多个候选片段，再交由目标模型核对。论文在 17 个目标模型上对比，报告平均可接受片段更长、相邻 token 之间的等待更短。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，17 个目标模型上被接受的候选长度和实际加速比"><img src="media/2026-12-04/draft-89ff77234152.jpg" alt="17 个目标模型上被接受的候选长度和实际加速比" id="draft" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 论文图 1 比较预测片段被接受的长度与实际生成加速。 <a href="https://arxiv.org/pdf/2612.05048#page=1">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://arxiv.org/abs/2612.05048">arXiv 论文</a></p>
+<h4 id="tensorlean-在-2078-组测试中验证-gpu-计算内核的正确性">TensorLean 在 2,078 组测试中验证 GPU 计算内核的正确性</h4>
+<p>12 月 3 日预印本。团队用 Lean 4 和自动证明工具核对编译后的 GPU 指令是否符合张量运算规范，并估算浮点舍入误差。在 FlashAttention、DeepGEMM 和 Liger 的 2,078 组配置中，工具证明其中 1,180 组正确，发现 66 项此前未知的正确性问题，作者已报告给维护者。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，TensorLean 验证不同生产 GPU 内核的结果表"><img src="media/2026-12-04/tensorlean-10b0687fab8e.jpg" alt="TensorLean 验证不同生产 GPU 内核的结果表" id="tensorlean" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 论文表 4 汇总被验证、检查出正确性问题和超出验证范围的配置。 <a href="https://arxiv.org/pdf/2612.05654#page=22">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://arxiv.org/abs/2612.05654">arXiv 论文</a></p>
+<h4 id="seoul-world-model-2-将真实街景和航拍结合起来生成城市情景">Seoul World Model 2 将真实街景和航拍结合起来生成城市情景</h4>
+<p>12 月 3 日预印本。系统根据自然语言请求查询地形与建筑数据，选择地面或空中视角并生成假想情景。相对上一代系统，论文报告街景视频的分布距离 FVD 降低 27.3%，航拍镜头的路径误差降低 65.9%。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，Seoul World Model 2 对同一区域的航拍和街景视频生成结果"><img src="media/2026-12-04/seoul-8b992665da19.jpg" alt="Seoul World Model 2 对同一区域的航拍和街景视频生成结果" id="seoul" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 论文图 5 展示地面与空中视频的实际生成结果。 <a href="https://arxiv.org/html/2612.05086v1#S3.F5">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://arxiv.org/abs/2612.05086">arXiv 论文</a></p>
+<h3 id="ai-research-briefs">科研速览</h3>
+<ul class="briefs">
+<li><strong>12 月 3 日预印本｜GameStation 汇集九款游戏的 130 个长程任务，用视觉观察和多轮键鼠操作评估智能体的空间推理及策略执行。</strong> <a href="https://arxiv.org/abs/2612.05164">arXiv 论文</a></li>
+<li><strong>12 月 3 日预印本｜Caesura 先用约 9.6 万小时无文字标注的对话音频学习停顿和节奏，再用带转录的音频训练英文朗读。</strong> <a href="https://arxiv.org/abs/2612.05410">arXiv 论文</a></li>
+<li><strong>回看·12 月 2 日预印本｜Recurloop 同时在同一 token 内和相邻 token 间复用计算层，论文在最高 13 亿参数的对比中报告浮点运算效率最高为对照的 2.39 倍。</strong> <a href="https://arxiv.org/abs/2612.03907">arXiv 论文</a></li>
+<li><strong>回看·12 月 2 日预印本｜PixelProof 用程序生成图片、答案和视觉问答题，再用逆向程序检查答案是否与实际画面一致。</strong> <a href="https://arxiv.org/abs/2612.04657">arXiv 论文</a></li>
+<li><strong>回看·12 月 2 日预印本｜Grounded Policy Learning 让电脑操作智能体按当前截图选动作，Qwen3.5-9B 在 OSWorld-Verified 的成功率由 37.6% 升至 48.0%。</strong> <a href="https://arxiv.org/abs/2612.04357">arXiv 论文</a></li>
+</ul>
+</article>
+<article class="edition ic">
+<h1>IC 日报｜2026-12-04</h1>
+<h2 id="ic-industry">产业</h2>
+<h3 id="ic-overseas">海外重点</h3>
+<h4 id="意法半导体拟收购-picadvanced补强硅光设计封装与测试">意法半导体拟收购 PICadvanced，补强硅光设计、封装与测试</h4>
+<p>12 月 3 日，意法半导体宣布拟收购葡萄牙 PICadvanced。后者的能力覆盖光子和电子集成电路设计、光学封装及光电测试。意法半导体计划把这支团队并入硅光研发体系，拓展数据中心光互连业务。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，意法半导体与 PICadvanced 并购公告配图"><img src="media/2026-12-04/st-8e8e7c2c84db.jpg" alt="意法半导体与 PICadvanced 并购公告配图" id="st" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 意法半导体发布并购消息时使用的联合标识。 <a href="https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced-2026-c3429.html">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-to-expand-silicon-photonics-design-and-development-capabilities-with-the-acquisition-of-picadvanced-2026-c3429.html">意法半导体公告</a> · <a href="https://www.sec.gov/Archives/edgar/data/932787/000094787126001078/ss7129141_6k.htm">监管披露</a></p>
+<h4 id="rapidus-将分批投产-2-纳米芯片部分高性能产品量产推迟">Rapidus 将分批投产 2 纳米芯片，部分高性能产品量产推迟</h4>
+<p>12 月 3 日，路透社报道，日本 Rapidus 调整了 2 纳米量产顺序。部分产品仍计划在截至 2028 年 3 月的财年投产。部分面向 AI 的高性能产品预计在截至 2029 年 3 月的财年或更晚进入量产，公司称客户对规格的要求在提高。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，Rapidus 的标识资料照片"><img src="media/2026-12-04/rapid-c499342a9540.jpg" alt="Rapidus 的标识资料照片" id="rapid" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 路透社报道使用的 Rapidus 标识资料照。 <a href="https://www.aol.com/articles/japans-rapidus-delays-production-start-064001000.html">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://www.aol.com/articles/japans-rapidus-delays-production-start-064001000.html">路透社现场报道</a></p>
+<h4 id="集邦估算三季度前五大-nand-厂商营收超过-8625-亿美元">集邦估算三季度前五大 NAND 厂商营收超过 862.5 亿美元</h4>
+<p>12 月 3 日见报。TrendForce 此前公布的三季度跟踪显示，全球五大上市 NAND 供应商营收合计环比增长 25.2%，三星与 SK 集团居前两位。机构将增长归因于产品价格普遍上升和企业级 SSD 需求。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，TrendForce 公布的 2026 年三季度 NAND 前五大供应商营收表"><img src="media/2026-12-04/nand-b6391ee2d6c7.jpg" alt="TrendForce 公布的 2026 年三季度 NAND 前五大供应商营收表" id="nand" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> TrendForce 公开的供应商营收与市占率统计表。 <a href="https://www.trendforce.com/presscenter/news/20261202-13336.html">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://www.trendforce.com/presscenter/news/20261202-13336.html">TrendForce 原始统计</a> · <a href="https://en.sedaily.com/business/2026/12/03/nand-market-tops-114-trillion-won-on-ai-boom-as-samsung-sk">12 月 3 日报道</a></p>
+<h4 id="富士胶片拟投-180-亿日元扩充静冈先进光刻胶研发设备">富士胶片拟投 180 亿日元，扩充静冈先进光刻胶研发设备</h4>
+<p>12 月 3 日，富士胶片宣布拟在日本静冈扩充先进光刻胶研发和质保设备，把市场需求较大的 ArF 光刻胶列为重点，同时加强 EUV 光刻胶的评估。新增设备用于配方开发、曝光评价和质量验证。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，富士胶片光刻胶研发报道中刊载的晶圆与设备"><img src="media/2026-12-04/fuji-2acee5c24d2f.jpg" alt="富士胶片光刻胶研发报道中刊载的晶圆与设备" id="fuji" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> Mynavi 光刻胶设备扩充报道配图。 <a href="https://news.mynavi.jp/techplus/article/20261203-5473155/">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://www.fujifilm.com/jp/en/news/hq/14260">富士胶片公告</a> · <a href="https://news.mynavi.jp/techplus/article/20261203-5473155/">设备扩充报道</a></p>
+<h4 id="sk-海力士重组研发与客户团队准备扩大海外-ai-存储研发">SK 海力士重组研发与客户团队，准备扩大海外 AI 存储研发</h4>
+<p>12 月 3 日，SK 海力士公布 2027 年组织调整，在韩国设立负责前沿研发协调的新组织，并计划在美国、日本等地扩大研发合作。公司还将为重点科技客户设立专门团队，让新一代存储产品的设计能更早对接客户需求。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，SK 海力士厂区外观资料照片"><img src="media/2026-12-04/sk-f4908739cd78.jpg" alt="SK 海力士厂区外观资料照片" id="sk" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> News1 重组报道刊载的 SK 海力士厂区资料照。 <a href="https://en.news1.kr/industry/6395412">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://en.news1.kr/industry/6395412">News1 公司采访报道</a> · <a href="https://www.ajupress.com/view/20261203152611154">Aju Press 重组报道</a></p>
+<h3 id="ic-overseas-briefs">海外速览</h3>
+<ul class="briefs">
+<li><strong>12 月 2 日美国东部时间｜CDimension 组建 CHub 业务部门，开始对外供应二维半导体材料和用于沉积这类薄膜的设备。</strong> <a href="https://www.globenewswire.com/news-release/2026/12/02/3414290/0/en/cdimension-launches-chub-business-unit-to-accelerate-atomically-thin-2d-materials-for-next-gen-semiconductor-roadmaps.html">CDimension 公司公告</a></li>
+<li><strong>12 月 3 日｜据集邦转引报道，特斯拉或因内存带宽瓶颈放弃 AI4.5 车用芯片，并调整后续自研芯片与代工安排。</strong> <a href="https://www.trendforce.com/news/2026/12/03/news-tesla-reportedly-scraps-ai4-5-over-memory-bottlenecks-eyes-intel-foundry-backup-amid-terafab-delays/">TrendForce 报道</a></li>
+<li><strong>12 月 3 日见报｜英飞凌预计 2027 财年数据中心供电业务收入约 40 亿欧元，AI 服务器机架扩容带动电源器件需求。</strong> <a href="https://news.mynavi.jp/techplus/article/20261203-5464968/">Mynavi 业绩报道</a></li>
+<li><strong>12 月 3 日｜Vishay 推出最高面向 70 GHz 应用的 02016 薄膜终端电阻，供应样品与量产批次，公告给出的交付周期为 18 周。</strong> <a href="https://ir.vishay.com/node/21951/pdf">Vishay 产品公告</a></li>
+<li><strong>回看·12 月 1 日｜美光开始送样基于 1γ DRAM 的 64 GB DDR5 CSODIMM 和 CUDIMM 模组，面向需要更高内存容量的电脑。</strong> <a href="https://www.micron.com/about/press/news/micron-expands-ai-pc-memory-portfolio">美光产品公告</a></li>
+</ul>
+<h3 id="ic-domestic">国内重点</h3>
+<h4 id="长电科技向三家客户交付-32t-光引擎部分大尺寸封装进入小批量">长电科技向三家客户交付 3.2T 光引擎，部分大尺寸封装进入小批量</h4>
+<p>12 月 3 日，长电科技在先进封装开发者大会发布光电集成平台 XDIPE，披露已向三家头部客户交付多批次 3.2T 光引擎，并联合开发 6.4T 产品。公司同日表示，采用全硅中介层和局部硅桥的部分 2.5D 封装也已进入小批量生产。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，长电科技先进封装发布会现场"><img src="media/2026-12-04/jcet-988dd0430ee0.jpg" alt="长电科技先进封装发布会现场" id="jcet" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 集微网刊载的先进封装开发者大会现场照片。 <a href="https://www.laoyaoba.com/n/1151036">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://www.nbd.com.cn/articles/2026-12-03/4667597.html">每经会场报道</a> · <a href="https://www.laoyaoba.com/n/1151036">XDIPE 平台发布报道</a> · <a href="https://www.laoyaoba.com/n/1151042">XDFOI 生产进展</a></p>
+<h4 id="剑桥科技拟出资-152-亿元参股苏州鼎芯上交所发出问询">剑桥科技拟出资 15.2 亿元参股苏州鼎芯，上交所发出问询</h4>
+<p>12 月 3 日晚，剑桥科技宣布拟购买永鼎股份持有的苏州鼎芯 20% 股权，交易完成后持股将为 20.5525%。标的从事磷化铟光芯片相关业务。上交所要求进一步说明交易必要性、资金安排和估值合理性。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，剑桥科技披露收到上交所购买股权事项问询函"><img src="media/2026-12-04/cam-aa2287219606.jpg" alt="剑桥科技披露收到上交所购买股权事项问询函" id="cam" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 剑桥科技问询函公告第 1 页，列明交易金额和拟受让持股比例。 <a href="https://static.cninfo.com.cn/finalpage/2026-12-04/1225707156.PDF#page=1">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://www.stcn.com/article/detail/4365759.html">交易披露报道</a> · <a href="https://static.cninfo.com.cn/finalpage/2026-12-04/1225707156.PDF#page=1">剑桥科技问询函公告</a></p>
+<h4 id="御微半导体签约落地武汉光谷布局晶圆量检测设备研发">御微半导体签约落地武汉光谷，布局晶圆量检测设备研发</h4>
+<p>12 月 3 日，湖北省经信厅转发消息，御微半导体已与武汉光谷签约，拟建量检测设备研发生产中心。项目计划研发和生产工业级原子力显微镜等设备，面向掩模、晶圆制程和先进封装中的尺寸及缺陷检测需求。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，御微半导体的量检测设备"><img src="media/2026-12-04/yuwei-26529f4ecb55.jpg" alt="御微半导体的量检测设备" id="yuwei" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 湖北省经信厅项目报道刊载的御微半导体设备图。 <a href="https://jxt.hubei.gov.cn/bmdt/rdjj/202612/t20261203_6140262.shtml">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://jxt.hubei.gov.cn/bmdt/rdjj/202612/t20261203_6140262.shtml">湖北省经信厅转发的光谷公告</a></p>
+<h4 id="据报道日产化学拟在江苏建厂扩充光刻用抗反射材料产能">据报道日产化学拟在江苏建厂，扩充光刻用抗反射材料产能</h4>
+<p>12 月 3 日，TrendForce 援引《日本经济新闻》报道称，日产化学计划通过在中国设立的全资子公司在江苏建厂，估计投资约 100 亿日元。拟生产抗反射涂层和多层光刻材料，报道给出的量产目标约为 2030 年。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，半导体光刻环境资料照片"><img src="media/2026-12-04/nissan-506d5f7e9f38.jpg" alt="半导体光刻环境资料照片" id="nissan" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> TrendForce 日产化学江苏项目报道配图。 <a href="https://www.trendforce.com/news/2026/12/03/news-nissan-chemical-reportedly-eyes-jpy-10b-china-lithography-materials-plant-2030-output-to-meet-local-demand/">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://www.trendforce.com/news/2026/12/03/news-nissan-chemical-reportedly-eyes-jpy-10b-china-lithography-materials-plant-2030-output-to-meet-local-demand/">TrendForce 转引日经报道</a></p>
+<h4 id="长鑫科技投资平台拟向翱捷创芯增资布局定制芯片业务">长鑫科技投资平台拟向翱捷创芯增资，布局定制芯片业务</h4>
+<p>回看·12 月 2 日公告。翱捷科技的定制芯片子公司翱捷创芯拟引入两家战略投资者，合计现金增资 10 亿元。其中，长鑫科技全资控股的长鑫芯越拟出资 9 亿元，取得 20% 股权。增资后翱捷科技仍为控股股东。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，翱捷科技披露的控股子公司增资公告"><img src="media/2026-12-04/asr-be4c652ab4dd.jpg" alt="翱捷科技披露的控股子公司增资公告" id="asr" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 证券时报刊载的翱捷科技增资公告。 <a href="https://www.stcn.com/article/detail/4364177.html">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://www.stcn.com/article/detail/4364177.html">证券时报公告报道</a></p>
+<h3 id="ic-domestic-briefs">国内速览</h3>
+<ul class="briefs">
+<li><strong>12 月 4 日｜据集微网报道，南京 SSD 主控芯片厂商特纳飞启动上市辅导，辅导机构为招商证券，拟申报创业板。</strong> <a href="https://www.laoyaoba.com/n/1151475">集微网辅导备案报道</a></li>
+<li><strong>12 月 3 日｜京东方在投资者活动记录中介绍了玻璃基载板的热稳定性和平整度优势，并回应第 8.6 代 AMOLED 产线进展。</strong> <a href="https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10001040&amp;gather=1&amp;id=12739492">京东方活动记录</a></li>
+<li><strong>12 月 3 日｜据报道，中国台湾桃园龙潭科学园区三期开发计划获核定，目标 2028 年底取得用地，后续可承接先进制程项目。</strong> <a href="https://technews.tw/2026/12/03/phase-3-of-longtan-science-park-approved">园区核定报道</a></li>
+<li><strong>12 月 3 日｜全筑股份在交易核查公告中澄清，旗下相关子公司定位于光量测仪器研发和制造，业务仍处筹备阶段。</strong> <a href="https://www.stcn.com/article/detail/4365270.html">公司核查公告报道</a></li>
+<li><strong>12 月 3 日｜科瑞思披露终止此前筹划的发行股份及支付现金购买资产项目，董事会已通过终止该项重组的议案。</strong> <a href="https://finance.eastmoney.com/a/202612033946911653.html">公司晚间公告报道</a></li>
+</ul>
+<h2 id="ic-research">科研</h2>
+<h3 id="ic-research-lead">科研重点</h3>
+<h4 id="4-英寸晶圆上的氮化铟镓红光微-led25-微米器件效率达-215">4 英寸晶圆上的氮化铟镓红光微 LED，2.5 微米器件效率达 21.5%</h4>
+<p>回看·12 月 2 日在线发表。团队在 4 英寸蓝宝石衬底上制备 InGaN 红光微 LED。对于波长 615 纳米的器件，尺寸从 30 微米缩到 2.5 微米时，峰值外量子效率反而从 13.2% 升到 21.5%。研究还将阵列连到 CMOS 驱动背板，演示了 0.39 英寸微显示器。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，红光微 LED 晶圆、器件和红光图样"><img src="media/2026-12-04/red-0edfe737912f.jpg" alt="红光微 LED 晶圆、器件和红光图样" id="red" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 《Nature Photonics》论文图 2 的晶圆与器件发光样例。 <a href="https://www.nature.com/articles/s41566-026-02058-z?error=cookies_not_supported&amp;code=1b254987-0e36-4e18-ab57-1a6d64920173/figures/2">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://www.nature.com/articles/s41566-026-02058-z">《Nature Photonics》论文</a></p>
+<h4 id="独立制备的柔性电路薄膜可逐层堆叠演示三维-cmos-集成">独立制备的柔性电路薄膜可逐层堆叠，演示三维 CMOS 集成</h4>
+<p>12 月 3 日预印本。团队先分别制造薄膜电路，再把它们叠起来形成三维结构，以减少逐层加工对先前器件的影响。作者用二硫化钼和二硒化钨分别实现两类互补晶体管，并展示原理样机。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，柔性薄膜与铟凸点堆叠的实物图及电路测量"><img src="media/2026-12-04/stack-fee05022e43a.jpg" alt="柔性薄膜与铟凸点堆叠的实物图及电路测量" id="stack" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 论文图 3 展示柔性薄膜堆叠、铟凸点连接和双反相器的实测结果。 <a href="https://arxiv.org/pdf/2612.05661#page=9">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://arxiv.org/abs/2612.05661">arXiv 论文</a></p>
+<h4 id="图智能体协调多处版图修复基准中的设计规则违规减少-91">图智能体协调多处版图修复，基准中的设计规则违规减少 91%</h4>
+<p>12 月 3 日预印本。方法把相邻布线区的几何和连接关系画成图，先找出会相互影响的修改，再把可兼容的修复组合起来做全版图验证。作者在 DAC26 设计规则检查基准上报告，违规数量下降 91.0%，且原有连通性得以保留。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，四个合成版图在修复前后的设计规则违规分布"><img src="media/2026-12-04/drc-a4f57ea179b3.jpg" alt="四个合成版图在修复前后的设计规则违规分布" id="drc" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 论文图 5 比较四个合成设计在修复前后的各类违规数量。 <a href="https://arxiv.org/pdf/2612.05220#page=6">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://arxiv.org/abs/2612.05220">arXiv 论文</a></p>
+<h4 id="研究团队在-fpga-上运行-mamba把原型计算时间从-732-秒降至-167-秒">研究团队在 FPGA 上运行 Mamba，把原型计算时间从 732 秒降至 167 秒</h4>
+<p>12 月 3 日预印本。作者把 Mamba-130M 映射到可编程阵列，通过合并独立投影运算和复用传输缓冲区中的权重，使原型生成 128 个 token 的中位模型计算时间由 732 降至 167 秒。论文的专用芯片能效另由模型估算。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，运行 Mamba 推理的 CGLA 四板原型"><img src="media/2026-12-04/cgla-4605dd95a7cb.jpg" alt="运行 Mamba 推理的 CGLA 四板原型" id="cgla" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 论文图 6 的四块 VPK180 板组成的 FPGA 原型。 <a href="https://arxiv.org/html/2612.05664v1#S4.F6">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://arxiv.org/abs/2612.05664">arXiv 论文</a></p>
+<h4 id="loon-利用手机-npu-并行起草和核对-token实测解码提速">LOON 利用手机 NPU 并行起草和核对 token，实测解码提速</h4>
+<p>12 月 3 日预印本。LOON 将循环语言模型中可一起处理的部分分批送入手机的神经网络处理器，复用权重并提前核对候选 token。论文覆盖三款手机、三个模型与三类任务，同一推测策略下吞吐为各组最快基线的 1.31 至 3.94 倍。</p>
+<p><button class="figure-button" type="button" aria-label="放大配图，同一款手机对循环模型解码优化的耗时实测"><img src="media/2026-12-04/loon-532f255b1c1b.jpg" alt="同一款手机对循环模型解码优化的耗时实测" id="loon" loading="lazy" decoding="async"></button></p>
+<p class="figure-credit"><strong>图源</strong> 论文图 7 比较 OnePlus 15 上不同优化模块对解码耗时的影响。 <a href="https://arxiv.org/html/2612.05572v1#S5.F7">原图出处</a></p>
+<p class="source-line"><strong>来源</strong> <a href="https://arxiv.org/abs/2612.05572">arXiv 论文</a></p>
+<h3 id="ic-research-briefs">科研速览</h3>
+<ul class="briefs">
+<li><strong>12 月 3 日预印本｜HARP 把自动生成的测试向量与芯片内伪随机序列结合，在所测设计中平均减少约 27% 的测试周期。</strong> <a href="https://arxiv.org/abs/2612.04797">arXiv 论文</a></li>
+<li><strong>12 月 3 日预印本｜LeanHardware 将硬件需求写成可运行的规格，再验证生成的 Verilog，作者在四个公开基准上报告 91% 至 98% 的功能正确率。</strong> <a href="https://arxiv.org/abs/2612.05355">arXiv 论文</a></li>
+<li><strong>12 月 3 日预印本｜研究按矩阵形状在 Rockchip 芯片的 CPU 和 NPU 间分配算子，对 18 种模型与量化组合，较先到先分配平均提高约 20% 的解码吞吐。</strong> <a href="https://arxiv.org/abs/2612.05714">arXiv 论文</a></li>
+<li><strong>12 月 3 日预印本｜SiblingAttention 把预填充和解码任务分给不同的 GPU 运算单元，接入 vLLM 后在所测负载中吞吐最多提高 15.4%。</strong> <a href="https://arxiv.org/abs/2612.05716">arXiv 论文</a></li>
+<li><strong>12 月 3 日预印本｜研究用电子束光刻加工各层，再逐层转移构建最小特征为 20 纳米的晶体硅三维光子结构。</strong> <a href="https://arxiv.org/abs/2612.05706">arXiv 论文</a></li>
+</ul>
+</article>
+    <nav class="site-edition-footer" aria-label="期次导航"><a href="../archive.html">返回往期归档</a></nav>
+  </main>
+  <dialog class="figure-preview" aria-label="配图预览">
+    <form method="dialog"><button type="submit">关闭</button></form>
+    <div class="figure-preview-content"></div>
+  </dialog>
+  <script>
+    const preview = document.querySelector('.figure-preview');
+    const previewContent = preview.querySelector('.figure-preview-content');
+    document.querySelectorAll('.figure-button').forEach(button => {
+      button.addEventListener('click', () => {
+        const image = button.querySelector('img').cloneNode();
+        image.removeAttribute('id');
+        previewContent.replaceChildren(image);
+        preview.showModal();
+        previewContent.scrollLeft = 0;
+        previewContent.scrollTop = 0;
+      });
+    });
+    preview.addEventListener('close', () => {
+      if (!preview.open) previewContent.replaceChildren();
+    });
+  </script>
+</body>
+</html>
